@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Владик Сёрфер 3D · Low Poly</title>
+<title>Владик пивоsos </title>
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="./vladik-logo.svg" type="image/svg+xml">
 <style>
@@ -192,7 +192,7 @@
     </div>
   </div>
 </section>
-<div id="hud"><div class="hud-main">🍺 <span id="beer">0</span> · <span id="dist">0</span> м · ★ <span id="score">0</span><span id="shieldIcon" title="Щит-таранька" hidden> 🐟</span></div><div class="hud-bars"><div id="magWrap" class="hud-bar mag" style="display:none"><span>🧲 · <span id="mag">7</span> с</span><i id="magFill"></i></div><div id="x2Wrap" class="hud-bar ice" style="display:none"><span>×2 · <span id="x2">10</span> с</span><i id="x2Fill"></i></div></div></div>
+<div id="hud"><div class="hud-main">🍺 <span id="beer">0</span> · <span id="dist">0</span> м · ★ <span id="score">0</span><span id="shieldIcon" title="Щит таранка" hidden> 🐟</span></div><div class="hud-bars"><div id="magWrap" class="hud-bar mag" style="display:none"><span>🧲 · <span id="mag">7</span> с</span><i id="magFill"></i></div><div id="x2Wrap" class="hud-bar ice" style="display:none"><span>×2 · <span id="x2">10</span> с</span><i id="x2Fill"></i></div></div></div>
 <button id="btnPause" class="btn2" aria-label="Пауза" hidden>Ⅱ</button>
 <div id="trafficAlert" role="status" data-near="false" hidden><span class="traffic-lanes" aria-hidden="true"><i></i><i></i><i></i></span><span id="trafficText"></span></div>
 <div id="radio" aria-label="Радио">
@@ -211,8 +211,8 @@
   <div id="reviveInfo"></div>
 </div>
 <div id="screen" inert>
-  <h1 id="title">ВЛАДИК СЁРФЕР</h1>
-  <p class="sub" id="subtitle">← → дорожка · ↑ прыжок · ↓ кувырок<br>Удерживай Shift, чтобы присесть<br>Объезжай встречные машины и собирай пиво 🍺<br>🐟 таранька — щит · холодное пиво — ×2 · боссы каждые ~700 м<br><small>На телефоне: свайпы и удержание</small></p>
+  <h1 id="title">ВЛАДИК ПИВОSOS</h1>
+  <p class="sub" id="subtitle">← → дорожка · ↑ прыжок · ↓ кувырок<br>Удерживай Shift, чтобы присесть<br>Объезжай встречные машины и собирай пиво 🍺<br>🐟 таранка щит · холодное пиво ×2 · боссы каждые ~700 м<br><small>На телефоне: свайпы и удержание</small></p>
   <button id="startBtn">ПОБЕЖАЛИ!</button>
   <div class="menu-actions" id="menuActions">
     <button id="btnMaps" class="btn2" aria-controls="mapPanel" aria-expanded="false">КАРТЫ<span id="mapCurrent">Владик</span></button>
@@ -335,7 +335,7 @@ gameBoot.progress(42,'Собираем трассу');
 })();
 var LANES=[-2.2,0,2.2];
 var MAPS={
-  city:{name:'Владик',hint:'Классические городские улицы',hazard:'manhole',swatch:'#639c8c',curb:0xc9c4b6,walk:0xdfd9c8,ground:0xffffff,sky:0x8ecae6,fog:[35,130]},
+  city:{name:'Городишка',hint:'Классические городские улицы',hazard:'manhole',swatch:'#639c8c',curb:0xc9c4b6,walk:0xdfd9c8,ground:0xffffff,sky:0x8ecae6,fog:[35,130]},
   coast:{name:'Набережная',hint:'Море, маяки и паромы',hazard:'container',swatch:'#39959f',curb:0xa8c6c6,walk:0xd2dad3,ground:0xccc8ae,sky:0x91d8e2,fog:[42,145]},
   alpine:{name:'Горный перевал',hint:'Скалы, ели и шале',hazard:'boulder',swatch:'#8fabc4',curb:0x8b9ca6,walk:0x929d9e,ground:0xc2d5e2,sky:0xb9d8ed,fog:[40,145]},
   neon:{name:'Неоновый квартал',hint:'Высотки и светящиеся вывески',hazard:'neonGate',swatch:'#3c4279',curb:0x6c5b92,walk:0x484968,ground:0x353454,sky:0x777db2,fog:[27,107]}
@@ -355,7 +355,7 @@ function routeWinter(starting){
 }
 var winter=routeWinter(false);
 var SKINS=[
-  {id:'classic',name:'Владик',price:0,desc:'Тёмно-коричневое худи, тёмные брюки и кроссовки со светлой подошвой — по фото.',colors:[0x2c2420,0x211b18,0x4a3e38,0x25211f,0x1c1918,0xe8e4dc,0x3d322c,0x2c231f,0xf0ece4,0x4b3c32,0x332822,0x2d2420],badge:'peak'},
+  {id:'classic',name:'Владик',price:0,desc:'Тёмно-коричневое худи, тёмные брюки и кроссовки со светлой подошвой по фото.',colors:[0x2c2420,0x211b18,0x4a3e38,0x25211f,0x1c1918,0xe8e4dc,0x3d322c,0x2c231f,0xf0ece4,0x4b3c32,0x332822,0x2d2420],badge:'peak'},
   {id:'street',name:'Стрит',price:18,desc:'Коралловое худи, графитовые джоггеры и светлые полосы на рукавах.',colors:[0xd65255,0xa43350,0xf2b4a6,0x2c314a,0x382c45,0xf7dcd0,0x6351a3,0x46336d,0xffe7b3,0x4d416f,0x312942,0x664571],badge:'stripes'},
   {id:'frost',name:'Иней',price:32,desc:'Сиреневая куртка, ледяные вставки и ромб на рюкзаке.',colors:[0x7a75c4,0x514982,0xc4dcf4,0x344968,0xd5dfea,0xf5efff,0x448a9f,0x366383,0xd6f3ff,0xa6c9ed,0x7392cd,0x6b70bb],badge:'diamond'},
   {id:'retro',name:'Ретро',price:48,desc:'Горчичная толстовка, хвойный рюкзак и кремовые кроссовки.',colors:[0xe0a83f,0xa87732,0xffd68a,0x3c624d,0xe4bf89,0xfff1cb,0x267766,0x325c48,0xffdfa2,0x578464,0x3a614b,0xa87946],badge:'blocks'},
