@@ -3825,17 +3825,43 @@ var KEYS=[
   [0.86,[0xf3b27a,0xe6a874,0xffc99e,0x6a5550,0xffb077,0.85,0.7,0.2,0.15,0.1]],
   [1.00,[0x8ecae6,0x8ecae6,0xcfe8ff,0x78816e,0xfff2cc,1.05,0.95,0,0,0]]
 ];
-var routeSky=new THREE.Color();
-function lerpCol(a,b,t){skyC.setHex(a).lerp(fogC.setHex(b),t);return skyC;}
-function setDaytime(p){
-  var i=0;while(i<KEYS.length-2&&p>KEYS[i+1][0])i++;
-  var a=KEYS[i],b=KEYS[i+1],t=(p-a[0])/(b[0]-a[0]),k=a[1],m=b[1];
-  var sky=lerpCol(k[0],m[0],t).clone();
-  var map=MAPS[S.map];
-  if(map.sky!==0x8ecae6){
+var routeSky = new THREE.Color();
+
+function lerpCol(a, b, t) {
+  skyC.setHex(a).lerp(fogC.setHex(b), t);
+  return skyC;
+}
+
+function setDaytime(p) {
+  if (!Array.isArray(KEYS) || KEYS.length < 2) return;
+
+  var i = 0;
+  while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
+
+  var a = KEYS[i];
+  var b = KEYS[i + 1];
+  if (!a || !b || !Array.isArray(a[1]) || !Array.isArray(b[1])) return;
+
+  var span = b[0] - a[0];
+  var t = span ? THREE.MathUtils.clamp((p - a[0]) / span, 0, 1) : 0;
+
+  var k = a[1];
+  var m = b[1];
+  var sky = lerpCol(k[0], m[0], t).clone();
+
+  var mapKey = (typeof S !== 'undefined' && S && S.map) || null;
+  var map = (typeof MAPS !== 'undefined' && MAPS && mapKey && MAPS[mapKey]) || { sky: 0x8ecae6 };
+
+  if (map.sky !== 0x8ecae6) {
     routeSky.setHex(map.sky);
-    var dayness=1-(k[7]+(m[7]-k[7])*t);
-    sky.lerp(routeSky,.68*dayness+.24);
+    var k7 = typeof k[7] === 'number' ? k[7] : 0;
+    var m7 = typeof m[7] === 'number' ? m[7] : k7;
+    var dayness = 1 - (k7 + (m7 - k7) * t);
+    sky.lerp(routeSky, 0.68 * dayness + 0.24);
+  }
+
+  return sky;
+}
   }
   scene.background.copy(sky);
   scene.fog.color.copy(sky);
